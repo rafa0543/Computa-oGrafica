@@ -1,0 +1,17 @@
+CONFIGURACAO ATUALIZADA PARA VCPKG (Windows x64)
+1. Extraia o ZIP inteiro para uma pasta NOVA, por exemplo C:\CG\Exercicio2.
+2. Feche instancias antigas do Visual Studio e abra BaseAppOGL\BaseAppOGL.sln.
+3. Selecione Debug | x64; Ctrl+Shift+B para compilar e F5 para executar.
+4. A integracao do vcpkg ja realizada no computador fornece os includes, libs e DLLs.
+   Dependencias: glew, glfw3, glm, assimp, freetype (triplet x64-windows).
+   Nao precisa da variavel OpenGL_SDK, nem copiar DLLs antigas.
+   Se usar outro computador: vcpkg install glew:x64-windows glfw3:x64-windows glm:x64-windows assimp:x64-windows freetype:x64-windows
+   Depois: vcpkg integrate install. Requer Visual Studio com C++ desktop, SDK Windows e C++20.
+5. O projeto seleciona v145 se disponivel, ou v143 se disponivel; caso contrario usa o padrao do MSBuild.
+   Se houver MSB8020, selecione um toolset instalado nas propriedades do projeto.
+6. O diretorio de trabalho do depurador e a pasta do projeto (texturas e shaders).
+   Nao use os ZIPs antigos nem misture arquivos com eles.
+7. Caso apareca erro, copie a primeira mensagem da janela Saida > Compilacao.
+Verificacao: referencias XML, arquivos do projeto e integridade do ZIP conferidos.
+A compilacao e execucao no Windows ainda precisam ser verificadas no computador de destino.
+
